@@ -12,7 +12,7 @@
 :root{--acc:#3f6b3a;--acc2:#e8efdf;--terra:#c4623a;--terra2:#f6e3d8;--ocra:#e2a93b;--ocra2:#fbefcf;--ink:#2b2a26;--mut:#756f63;--line:#e8dfcd;--bg:#faf5ec;--card:#fffdf8;--bad:#a8372c;--hd:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font:16px/1.5 -apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.w{max-width:520px;margin:0 auto;padding:14px 16px calc(50px + env(safe-area-inset-bottom))}
+.w{max-width:none;width:100%;box-sizing:border-box;margin:0;padding:14px clamp(14px,3vw,48px) calc(50px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 header img{width:44px;height:45px;display:block}
 header h1{font:700 21px var(--hd);margin:0;flex:1;color:var(--acc)}
@@ -76,7 +76,7 @@ button.back{display:inline-flex;align-items:center;gap:6px;background:none;borde
 .day b{font-size:14px}
 .pr{color:var(--terra);font-weight:700;font-size:13px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tg{font-size:12px;padding:3px 9px;border-radius:999px;font-weight:600}.tg.red{background:#f8dcd7;color:#9c2f22}.tg.grn{background:#e0eedd;color:#2f6b3a}.tg.amb{background:#fbefcf;color:#8a6410}
 .it.shut{opacity:.8}.row2{display:flex;gap:16px;margin-top:6px}.lnkb{background:none;border:0;padding:6px 0;font:inherit;font-weight:600;font-size:14px;color:var(--acc);text-decoration:none;cursor:pointer;margin:0}
-.it .tx .mut{display:block}.gmap.big{height:320px}.gmap{display:block;width:100%;height:300px;border:0;border-radius:14px;margin-top:10px;background:#eee}
+.it .tx .mut{display:block}.gmap.big{height:max(420px,68vh)}.gmap{display:block;width:100%;height:300px;border:0;border-radius:14px;margin-top:10px;background:#eee}
 .card.dl{display:flex;gap:14px;align-items:center;background:var(--ocra2)}.em2{font-size:34px}.dlb{display:inline-block;margin-top:8px;padding:11px 16px;border-radius:12px;background:var(--terra);color:#fff;font-weight:600;text-decoration:none}
 
 .ctiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
@@ -88,6 +88,15 @@ button.back{display:inline-flex;align-items:center;gap:6px;background:none;borde
 .ph{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:13px 0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
 .ph .pn{flex:1;font-weight:600;min-width:0}.ph .chev{color:var(--mut);font-size:12px}.pr2.shut .pn{opacity:.6}
 i.pr{font-style:normal;color:var(--terra);font-weight:700;font-size:13px}.pb{padding:0 0 12px}.pb p{margin:0 0 4px}
+
+@media(min-width:700px){
+.grid{grid-template-columns:repeat(4,1fr);gap:16px}.tile{aspect-ratio:4/3}
+.ctiles{grid-template-columns:repeat(8,1fr);gap:12px}.ct .ci{width:64px;height:64px}.ct b{font-size:13px}
+.gsec .card{column-count:2;column-gap:40px}.gsec .pr2{break-inside:avoid}
+.gmap{height:400px}.gmap.big{height:max(560px,75vh)}
+.days{gap:12px}.hello{padding:30px}
+}
+@media(min-width:1200px){.gsec .card{column-count:3}.ctiles{max-width:1100px}}
 </style>
 </head>
 <body>
@@ -105,7 +114,7 @@ var S={step:'find',data:null,svc:null,sel:{},busy:false,err:'',taken:[],meteo:nu
 
 /* ============ TESTI ============ */
 var T={
-it:{ cB:'Bar e birra',cSh:'Negozi',cF:'Produttori locali', fullMap:'Apri la mappa a schermo intero',
+it:{ logout:'Esci', cB:'Bar e birra',cSh:'Negozi',cF:'Produttori locali', fullMap:'Apri la mappa a schermo intero',
 
  cR:'Ristoranti e pizzerie',cW:'Cantine',cK:'Bambini',cA:'Attività',cS:'Spesa e servizi',cAll:'Tutto',openNow:'Solo aperti oggi',closed:'Chiuso',closedToday:'Chiuso oggi',verified:'Controllato',toCheck:'Da verificare',mapB:'Mappa',route:'Indicazioni',hideMap:'Chiudi mappa',areaMap:'Mappa della zona',guideNote:'Gli orari cambiano con le stagioni: controlla su Google Maps o chiedi in reception prima di andare.',dlT:'Guida completa di Corte Patrizia',dlS:'Informazioni sul soggiorno e sul territorio, da tenere sul telefono.',dlB:'Scarica il PDF',
  find:'Trova la tua prenotazione',intro:'Entra nella tua area personale per prenotare servizi extra e scoprire i dintorni.',surname:'Cognome sulla prenotazione',arrival:'Data di arrivo',code:'Numero di prenotazione (facoltativo)',cont:'Entra',load:'Un attimo…',
@@ -120,7 +129,7 @@ it:{ cB:'Bar e birra',cSh:'Negozi',cF:'Produttori locali', fullMap:'Apri la mapp
  mSub:'Rivoli Veronese · previsioni per i prossimi giorni',mNow:'Adesso',mLoad:'Carico le previsioni…',mErr:'Non riesco a caricare il meteo. Riprova tra poco.',wind:'vento',rain:'pioggia',
  gSub:'Poche regole semplici, perché tutti si sentano a casa.',
  e:{not_found:'Non troviamo la prenotazione. Controlla cognome e data di arrivo, oppure scrivici o chiedi in reception.',troppi_tentativi:'Troppi tentativi. Riprova tra qualche minuto o chiedi in reception.',sessione_scaduta:'La sessione è scaduta: ripeti l’accesso.',slot_occupato:'Questa fascia è appena stata prenotata: scegline un’altra.',vino_mancante:'Scegli il tipo di vino.',dati_mancanti:'Inserisci cognome e data di arrivo.',errore:'Qualcosa non ha funzionato. Riprova o chiedi in reception.'}},
-en:{ cB:'Bars & beer',cSh:'Shops',cF:'Local producers', fullMap:'Open the full-screen map',
+en:{ logout:'Sign out', cB:'Bars & beer',cSh:'Shops',cF:'Local producers', fullMap:'Open the full-screen map',
 
  cR:'Restaurants & pizzerias',cW:'Wineries',cK:'With children',cA:'Activities',cS:'Shops & services',cAll:'All',openNow:'Open today only',closed:'Closed',closedToday:'Closed today',verified:'Checked',toCheck:'To be checked',mapB:'Map',route:'Directions',hideMap:'Close map',areaMap:'Area map',guideNote:'Opening times change with the seasons: check Google Maps or ask at reception before you go.',dlT:'Corte Patrizia full guide',dlS:'Everything about your stay and the area, to keep on your phone.',dlB:'Download the PDF',
  find:'Find your booking',intro:'Enter your personal area to book extra services and discover the surroundings.',surname:'Surname on the booking',arrival:'Arrival date',code:'Booking number (optional)',cont:'Enter',load:'One moment…',
@@ -135,7 +144,7 @@ en:{ cB:'Bars & beer',cSh:'Shops',cF:'Local producers', fullMap:'Open the full-s
  mSub:'Rivoli Veronese · forecast for the coming days',mNow:'Now',mLoad:'Loading the forecast…',mErr:'I cannot load the weather right now. Please try again shortly.',wind:'wind',rain:'rain',
  gSub:'A few simple rules so that everyone feels at home.',
  e:{not_found:'We cannot find your booking. Please check surname and arrival date, or contact us / ask at the reception.',troppi_tentativi:'Too many attempts. Please try again in a few minutes or ask at the reception.',sessione_scaduta:'Session expired: please log in again.',slot_occupato:'This slot has just been booked: please choose another one.',vino_mancante:'Please choose the type of wine.',dati_mancanti:'Please enter surname and arrival date.',errore:'Something went wrong. Please try again or ask at the reception.'}},
-de:{ cB:'Bars & Bier',cSh:'Geschäfte',cF:'Lokale Erzeuger', fullMap:'Karte im Vollbild öffnen',
+de:{ logout:'Abmelden', cB:'Bars & Bier',cSh:'Geschäfte',cF:'Lokale Erzeuger', fullMap:'Karte im Vollbild öffnen',
 
  cR:'Restaurants & Pizzerien',cW:'Weingüter',cK:'Mit Kindern',cA:'Aktivitäten',cS:'Einkaufen & Service',cAll:'Alle',openNow:'Nur heute geöffnet',closed:'Ruhetag',closedToday:'Heute Ruhetag',verified:'Geprüft',toCheck:'Bitte prüfen',mapB:'Karte',route:'Route',hideMap:'Karte schließen',areaMap:'Karte der Umgebung',guideNote:'Öffnungszeiten ändern sich mit den Jahreszeiten: bitte bei Google Maps prüfen oder an der Rezeption fragen.',dlT:'Gesamter Führer von Corte Patrizia',dlS:'Alles zu Aufenthalt und Umgebung, zum Mitnehmen aufs Handy.',dlB:'PDF herunterladen',
  find:'Ihre Buchung finden',intro:'Betreten Sie Ihren persönlichen Bereich, um Extras zu buchen und die Umgebung zu entdecken.',surname:'Nachname der Buchung',arrival:'Anreisedatum',code:'Buchungsnummer (optional)',cont:'Weiter',load:'Einen Moment…',
@@ -251,7 +260,7 @@ function render(){var a=document.getElementById('app'),h='',D=S.data;
    '<button class="pri" id="go"'+(S.busy?' disabled':'')+'>'+(S.busy?t('load'):t('cont'))+'</button>'+(S.err?'<div class="err">'+esc(S.err)+'</div>':'')+'</div>';
   a.innerHTML=h;
   document.getElementById('go').onclick=function(){var f={s:val('f-s'),a:val('f-a'),c:val('f-c')};S.f=f;S.busy=true;S.err='';render();
-   api({action:'lookup',cognome:f.s,arrivo:f.a,codice:f.c}).then(function(d){S.data=d;S.step='home';S.busy=false;render();window.scrollTo(0,0)},function(e){S.busy=false;S.err=errTxt(e);render()})};
+   api({action:'lookup',cognome:f.s,arrivo:f.a,codice:f.c}).then(function(d){S.data=d;saveLogin(f,d);S.step='home';S.busy=false;render();window.scrollTo(0,0)},function(e){S.busy=false;S.err=errTxt(e);render()})};
   return}
 
  if(S.step==='home'){var n=diffDays(D.arrivo,D.partenza);
@@ -259,7 +268,8 @@ function render(){var a=document.getElementById('app'),h='',D=S.data;
    '<h3 style="margin:18px 2px 0">'+t('pick')+'</h3>'+
    '<div class="grid"><button class="tile t1" data-go="servizi">'+IC.servizi+'<span>'+t('tServ')+'</span></button><button class="tile t2" data-go="rist">'+IC.ristoranti+'<span>'+t('tRist')+'</span></button><button class="tile t3" data-go="meteo">'+IC.meteo+'<span>'+t('tMeteo')+'</span></button><button class="tile t4" data-go="regole">'+IC.regole+'<span>'+t('tRegole')+'</span></button></div>';
   if(D.ordini&&D.ordini.length)h+='<div class="card"><b>'+t('mine')+'</b>'+D.ordini.map(function(o){var s=D.servizi.filter(function(x){return x.id===o.servizio_id})[0];return'<div class="ord">'+esc(s?sName(s):'')+' · '+fd(o.data)+(o.slot?' · '+esc(o.slot):'')+' · ×'+o.quantita+'</div>'}).join('')+'</div>';
-  a.innerHTML=h;
+  h+='<p style="text-align:center;margin:22px 0 8px"><button class="lnkb" id="lo">'+t('logout')+'</button></p>';
+  a.innerHTML=h;var lo=document.getElementById('lo');if(lo)lo.onclick=logout;
   [].forEach.call(a.querySelectorAll('[data-go]'),function(b){b.onclick=function(){var s=b.dataset.go;if(s==='meteo'&&!(S.meteo&&S.meteo.d))loadMeteo();go(s)}});
   return}
 
@@ -344,7 +354,15 @@ function render(){var a=document.getElementById('app'),h='',D=S.data;
   bindBack();return}
 }
 function loadTaken(){var s=S.svc,sel=S.sel;api({action:'avail',token:S.data.token,servizio_id:s.id,data:sel.data}).then(function(r){S.taken=r.occupati||[];if(S.step==='order')render()},function(){})}
+var LK='cp_guest_login';
+function saveLogin(f,d){try{var e=new Date((d.partenza||'')+'T12:00:00Z').getTime()+3*864e5;if(isNaN(e))e=Date.now()+14*864e5;localStorage.setItem(LK,JSON.stringify({s:f.s,a:f.a,c:f.c,e:e}))}catch(x){}}
+function clearLogin(){try{localStorage.removeItem(LK)}catch(x){}}
+function logout(){clearLogin();S.data=null;S.f=null;S.step='find';render();window.scrollTo(0,0)}
 setLang(L);
+(function(){var v=null;try{v=JSON.parse(localStorage.getItem(LK)||'null')}catch(x){}
+ if(!v||!v.e||v.e<Date.now()){clearLogin();return}
+ S.f={s:v.s,a:v.a,c:v.c};S.busy=true;render();
+ api({action:'lookup',cognome:v.s,arrivo:v.a,codice:v.c}).then(function(d){S.data=d;saveLogin(S.f,d);S.step='home';S.busy=false;render()},function(){clearLogin();S.busy=false;S.f=null;render()})})();
 </script>
 </body>
 </html>
