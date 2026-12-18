@@ -228,7 +228,7 @@ function dcStato(o){if(o.questura_inviato_il)return'<span class="tag" style="bac
  if(o.verificato)return'<span class="tag w">Controllato, da inviare</span>';return'<span class="tag x">Da controllare</span>'}
 function vAgDoc(){var D=S.dc;if(!D.data&&!D.load&&!D.err){dcLoad()}
  var h='<h2>Documenti ospiti · Corte Patrizia</h2>';
- h+='<div class="card"><div class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end"><div><label>Arrivi dal</label><input type="date" id="dc-dal" value="'+esc(D.dal||'')+'"></div><div><label>al</label><input type="date" id="dc-al" value="'+esc(D.al||'')+'"></div><button class="btn sm" data-dc="load">Aggiorna</button></div></div>';
+ h+='<div class="card"><div class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end"><div><label>Arrivi dal</label><input type="date" id="dc-dal" value="'+esc(D.dal||'')+'"></div><div><label>al</label><input type="date" id="dc-al" value="'+esc(D.al||'')+'"></div><button class="btn sm" data-dc="load">Aggiorna</button><button class="btn g sm" data-dc="test">Prova collegamenti</button></div></div>';
  if(D.err)return h+'<div class="card"><p class="err">'+esc(D.err)+'</p><p class="mut">Se hai appena installato questa parte: esegui <b>39_documenti_ospiti.sql</b> in Supabase e crea la funzione <b>checkin</b>.</p></div>';
  if(!D.data)return h+'<div class="card"><p class="mut">Carico…</p></div>';
  var X=D.data,c=X.credenziali||{};
@@ -307,6 +307,7 @@ document.addEventListener('click',async function(e){var t=e.target;if(!t.closest
    var r2=await docCall({azione:'ross',prova:pv2});D.out=pv2?(r2.giorni?'ANTEPRIMA – giorni: '+r2.giorni.join(', ')+((r2.avvisi||[]).length?'\n⚠️ '+r2.avvisi.join('\n⚠️ '):'')+'\n\n'+r2.xml.replace(/></g,'>\n<'):r2.messaggio):(r2.messaggio||('Inviati '+r2.inviati+' giorni · esito: '+r2.esito+((r2.avvisi||[]).length?'\n⚠️ '+r2.avvisi.join('\n⚠️ '):'')+'\n\nRisposta di ROSS 1000:\n'+r2.risposta));await dcLoad();return}
   if(b.dataset.dc==='ric'){var dd=$('#dc-ric').value;var r3=await docCall({azione:'ricevuta',data:dd});var bin=atob(r3.pdf),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u8],{type:'application/pdf'}));a.download='ricevuta-questura-'+dd+'.pdf';a.click();return}
   if(b.dataset.dc==='cfg'){await docCall({azione:'cfg',ross_dal:$('#dc-rdal').value||null,auto:$('#dc-auto').value==='1',camere:+$('#dc-cam').value,letti:+$('#dc-let').value});toast('Impostazioni salvate ✓');await dcLoad();return}
+  if(b.dataset.dc==='test'){D.out='Provo i collegamenti con Questura e ROSS 1000… (nessun dato viene inviato)';view();var r5=await docCall({azione:'test'});D.out='PROVA COLLEGAMENTI (nessun dato inviato)\n\nQuestura: '+(r5.questura.ok?'✓ ':'✗ ')+r5.questura.msg+'\nROSS 1000: '+(r5.ross.ok?'✓ ':'✗ ')+r5.ross.msg+'\nTabelle Questura nel database: '+r5.tabelle+' luoghi';view();return}
   if(b.dataset.dc==='tab'){D.out='Scarico le tabelle dalla Questura… (può volerci un minuto)';view();var r4=await docCall({azione:'tabelle'});D.out='Tabelle scaricate ✓ – luoghi: '+r4.righe.luoghi+', documenti: '+r4.righe.documenti+', tipi alloggiato: '+r4.righe.alloggiati;await dcLoad();return}
  }catch(er){D.out='Errore: '+er.message;view();toast(er.message)}});
 
